@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
 <title>Road to 800 · D-SAT Math</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -23,9 +25,10 @@
 :root[data-theme="dark"]{
   --bg:#15171d; --paper:#1f222b; --ink:#eceef4; --muted:#9aa0ad; --line:#2f3340;
   --okbg:#173627; --badbg:#3a1d1d; --shadow:0 18px 40px rgba(0,0,0,.5);
-  color-scheme:dark;
+  color-scheme:only dark;
 }
-:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="light"]{color-scheme:only light}
+:root{color-scheme:light dark}
 /* ===== covers (publisher artwork from the book) ===== */
 .page.imgcover{padding:0;min-height:0;background:#fff;border-radius:6px 16px 16px 6px}
 .imgcover img{display:block;width:100%;height:auto}
@@ -460,6 +463,54 @@ body.solopen .wb .wbfly{max-height:calc(100dvh - var(--shh,0px) - 12px);overflow
 .dspan>.dshd,.dspan>.dstabs{flex:0 0 auto}
 .dspan>.dsfr{flex:1 0 600px!important;min-height:600px;overflow:hidden!important;touch-action:pan-y}
 .dsfr .cp-rows,.dsfr .cp-lines,.dsfr .cp-geoinfo,.dsfr .cp-m{touch-action:pan-y}
+/* dark mode: question figures and drawings turn light-on-dark, all question text stays light */
+html[data-theme="dark"] .fig img{filter:invert(.9) hue-rotate(180deg);box-shadow:0 0 0 1px #3a4352}
+html[data-theme="dark"] .fig text{fill:#eceef4}
+html[data-theme="dark"] .solsheet .fig img{filter:none}
+html[data-theme="dark"] .solsheet .fig text{fill:#1f2433}
+html[data-theme="dark"] .solsheet .fig .s{stroke:#1f2433}
+html[data-theme="dark"] .fig .s{stroke:#eceef4}
+html[data-theme="dark"] .page table td,html[data-theme="dark"] .page table th{border-color:#4a5263}
+html[data-theme="light"] body,html[data-theme="light"] .page{color-scheme:only light}
+/* Calculator+ on touch screens: full-screen mode, bigger keys */
+.solmain{position:relative}
+.dshd .dsfull{width:auto;height:30px;flex:0 0 auto;padding:0 10px;border-radius:8px;font-size:12.5px;white-space:nowrap}
+@media (pointer:coarse){.dshd button{width:38px;height:38px}.dshd .dsfull{width:auto;height:38px}}
+.dsfull{border:1.5px solid #dbe3f5;background:#fff;color:#1f2433;border-radius:999px;padding:4px 11px;font:inherit;font-weight:800;font-size:12.5px;white-space:nowrap;cursor:pointer}
+.solp.cpfull .dspan{position:absolute!important;inset:0;z-index:6;flex:none!important;border:0!important;width:auto!important;max-width:none!important}
+.solp.cpfull .solans{display:none}
+.solp.cpfull .dsw{display:none}
+html[data-theme="dark"] .dshd b,html[data-theme="dark"] .dshd .cpl{color:#9cc3ff}
+.dshd b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:700px),(max-height:560px){
+ .solp.cpfull .solhd{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding-top:6px;padding-bottom:6px}
+ .solp.cpfull .solhd::-webkit-scrollbar{display:none}
+ .solp.cpfull .solhd>*{flex:0 0 auto}
+ .solp.cpfull .soltt small{display:none}
+ .solp.cpfull .soltt b{font-size:16px}
+ .dshd{gap:6px}
+ .dsfull{padding:4px 9px}
+}
+html[data-theme="dark"] .dsfull{background:#2a3240;color:#e9ecef;border-color:#3a4352}
+@media (pointer:coarse){
+ .dspan>.dsfr{flex:1 0 580px!important;min-height:580px}
+ .dshd{padding:6px 8px}
+ .dshd button,.dsfull{min-height:36px}
+ .dstabs button{padding:8px 13px;font-size:14px}
+ .cp-gtb button,.cp-stb button,.cp-geotb button{padding:7px 12px;font-size:14px;min-height:36px}
+ .cp-kpt button{padding:8px 0;font-size:14px}
+ .cp-kpg{gap:4px}
+ .cp-kpg button{padding:9px 1px;font-size:15px;border-radius:8px}
+ .cp-kpg button.n{font-size:17px}
+ .cp-skp div{gap:5px}
+ .cp-skp button{padding:12px 0;font-size:16px}
+ .cp-bkp button{font-size:22px;min-height:52px}
+ .cp-in{font-size:18px;padding:6px 2px}
+ .cp-line input,.cp-3row input,.cp-mline input{font-size:18px}
+ .cp-del{font-size:16px;padding:8px 8px}
+ .cp-zb button{width:40px;height:40px;font-size:19px}
+ .cp-dot{width:24px;height:24px}
+}
 .kbbar{position:fixed;left:0;top:0;box-sizing:border-box;width:100%;z-index:9999;display:flex;align-items:center;gap:10px;padding:7px 10px;background:#eef1f5;border-top:1px solid #c9d1db;box-shadow:0 -2px 10px rgba(0,0,0,.12);transform:translateY(-200%);font:600 14px system-ui,-apple-system,"Segoe UI",sans-serif;color:#495057}
 .kbbar[hidden]{display:none}
 .kbbar .kbv{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -849,7 +900,7 @@ body.solopen{overflow:hidden}
  <div class="solmain">
   <div class="solscroll" id="solscroll"><div class="solsheet" id="solsheet"><div class="solq" id="solq"></div></div></div>
   <aside class="dspan" id="dsPan" hidden aria-label="Calculator+">
-   <div class="dshd"><b class="cpl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Calculator+"><defs><linearGradient id="cpLgX" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1240b8"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#cpLgX)"/><rect x="11" y="11" width="31" height="42" rx="6" fill="#fff"/><rect x="15" y="15" width="23" height="9" rx="2.5" fill="#dbe7ff"/><path d="M17.5 21.5l4-3 4 2 5-4" fill="none" stroke="#1c7ed6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g fill="#1240b8"><circle cx="19" cy="31" r="2.6"/><circle cx="26.5" cy="31" r="2.6"/><circle cx="34" cy="31" r="2.6"/><circle cx="19" cy="38.5" r="2.6"/><circle cx="26.5" cy="38.5" r="2.6"/><circle cx="34" cy="38.5" r="2.6"/><circle cx="19" cy="46" r="2.6"/><circle cx="26.5" cy="46" r="2.6"/><circle cx="34" cy="46" r="2.6"/></g><circle cx="47" cy="45" r="12" fill="#f59f00" stroke="#fff" stroke-width="3"/><path d="M47 38.5v13M40.5 45h13" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>Calculator+</b><button class="dsw" id="dsW" aria-pressed="false" title="Make the calculator panel wider or narrower">⤢ Wider</button><button id="dsX" aria-label="Close Calculator+" title="Close">✕</button></div>
+   <div class="dshd"><b class="cpl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Calculator+"><defs><linearGradient id="cpLgX" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1240b8"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#cpLgX)"/><rect x="11" y="11" width="31" height="42" rx="6" fill="#fff"/><rect x="15" y="15" width="23" height="9" rx="2.5" fill="#dbe7ff"/><path d="M17.5 21.5l4-3 4 2 5-4" fill="none" stroke="#1c7ed6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g fill="#1240b8"><circle cx="19" cy="31" r="2.6"/><circle cx="26.5" cy="31" r="2.6"/><circle cx="34" cy="31" r="2.6"/><circle cx="19" cy="38.5" r="2.6"/><circle cx="26.5" cy="38.5" r="2.6"/><circle cx="34" cy="38.5" r="2.6"/><circle cx="19" cy="46" r="2.6"/><circle cx="26.5" cy="46" r="2.6"/><circle cx="34" cy="46" r="2.6"/></g><circle cx="47" cy="45" r="12" fill="#f59f00" stroke="#fff" stroke-width="3"/><path d="M47 38.5v13M40.5 45h13" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>Calculator+</b><button class="dsfull" id="dsFull" aria-pressed="false" title="Calculator+ over the whole working area">⛶ Full screen</button><button class="dsw" id="dsW" aria-pressed="false" title="Make the calculator panel wider or narrower">⤢ Wider</button><button id="dsX" aria-label="Close Calculator+" title="Close">✕</button></div>
    <div class="dstabs" id="dsTabs" role="tablist" aria-label="Calculator+ modes"></div>
    <div class="dsfr" id="dsFr"></div>
   </aside>
@@ -3051,6 +3102,32 @@ window.addEventListener("pagehide", save);
  new MutationObserver(()=>requestAnimationFrame(clamp)).observe(document.getElementById('wbfly'),{attributes:true,attributeFilter:['hidden','class']});
  setInterval(()=>{if(document.body.classList.contains('solopen'))clamp()},700);
  if(window.ResizeObserver)new ResizeObserver(set).observe(hd);addEventListener('resize',set);new MutationObserver(set).observe(document.body,{attributes:true,attributeFilter:['class']});})();
+</script>
+<script>
+/* Calculator+ on phones and tablets:
+   - full screen by default on small screens (⛶ / ⧉ button switches), so every key and the graph are visible;
+   - the calculator's own keypad replaces the device keyboard, so the screen is not covered and every key is one tap away. */
+(()=>{
+ const solp=document.querySelector('.solp'),pan=document.getElementById('dsPan'),btn=document.getElementById('dsFull');
+ if(!solp||!pan||!btn) return;
+ const touch=()=>matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;
+ const small=()=>innerWidth<=900||innerHeight<=560;
+ let userChoice=null;
+ const refresh=()=>setTimeout(()=>{try{WB.refresh()}catch(e){}try{CALCP.refresh()}catch(e){}},60);
+ const setFull=on=>{solp.classList.toggle('cpfull',on);btn.setAttribute('aria-pressed',on);btn.textContent=on?'⧉ Split view':'⛶ Full screen';refresh();};
+ btn.addEventListener('click',()=>{userChoice=!solp.classList.contains('cpfull');setFull(userChoice);});
+ new MutationObserver(()=>{ if(pan.hidden){ solp.classList.remove('cpfull'); return; }
+   setFull(userChoice!==null?userChoice:(touch()&&small())); }).observe(pan,{attributes:true,attributeFilter:['hidden']});
+ // calculator keypad instead of the device keyboard on touch screens
+ const KEYIN='.cp-in,.cp-line input,.cp-3row input,.cp-mline input';
+ const mark=()=>{ if(!touch()) return; pan.querySelectorAll(KEYIN).forEach(i=>{ if(i.getAttribute('inputmode')!=='none'){ i.setAttribute('inputmode','none'); i.setAttribute('autocomplete','off'); i.setAttribute('autocorrect','off'); i.setAttribute('autocapitalize','off'); i.spellcheck=false; } });
+   pan.querySelectorAll('.cp-tab input,.cp-mgrid input,.cp-lim').forEach(i=>i.setAttribute('inputmode','decimal')); };
+ new MutationObserver(mark).observe(pan,{childList:true,subtree:true});
+ pan.addEventListener('focusin',e=>{ if(!touch()||!e.target.matches||!e.target.matches('.cp-in,.cp-3row input')) return;
+   const pane=e.target.closest('.cp-pane')||pan; const kp=pane.querySelector('.cp-kp');
+   if(kp&&kp.hidden){ const b=[...pane.querySelectorAll('button')].find(x=>x.dataset.a==='kp'||/⌨/.test(x.textContent)); if(b) b.click(); setTimeout(()=>{ e.target.focus({preventScroll:true}); e.target.scrollIntoView({block:'nearest'}); },30); } });
+ addEventListener('resize',()=>{ if(!pan.hidden&&userChoice===null) setFull(touch()&&small()); });
+})();
 </script>
 </body>
 </html>
